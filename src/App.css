@@ -1,0 +1,274 @@
+/* -------------------------------------------------- */
+/* MAIN CONTAINER                                      */
+/* -------------------------------------------------- */
+.container {
+  max-width: 70%;
+  margin: 0 auto;                     /* Center the whole app */
+  padding: 1rem;
+  font-family: sans-serif;
+  
+}
+
+
+/* -------------------------------------------------- */
+/* HEADER                                              */
+/* -------------------------------------------------- */
+header {
+  text-align: center;
+  margin-bottom: 1rem;
+}
+
+header h1 {
+  font-size: 2rem;
+  margin-bottom: 0.75 rem;
+  color: #3a6347;
+}
+
+header h4 {
+  font-weight: 400;
+  color: #555;
+  margin-top: 0;
+}
+
+
+/* -------------------------------------------------- */
+/* ADD TODO FORM                                       */
+/* -------------------------------------------------- */
+.add-todo {
+  background: #ffffff;
+  padding: 1rem;
+  border-radius: 0.75rem;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+  margin-bottom: 2rem;
+  font-size: 0.9rem;
+}
+
+/* Compact 2‑line layout */
+.add-todo form {
+  display: grid;
+  grid-template-columns: 2fr 1fr;   /* Row 1: Task | Hours */
+  grid-template-rows: auto auto;    /* Two rows */
+  gap: 0.75rem 1rem;
+  width: 100%;
+}
+
+/* Row 1 */
+.add-todo input[name="todo"] {
+  grid-column: 1 / 2;
+}
+
+.add-todo input[name="time"] {
+  grid-column: 2 / 3;
+  max-width: 80px;
+}
+
+/* Row 2 */
+.add-todo select {
+  grid-column: 1 / 2;
+}
+
+.add-todo input[name="dueDate"] {
+  grid-column: 2 / 3;
+}
+
+.add-todo button {
+  grid-column: 1 / 3;   /* Full width */
+}
+
+
+/* Base input style */
+.add-todo input,
+.add-todo select {
+  padding: 0.5rem 0.75rem;
+  border-radius: 0.5rem;
+  border: 1px solid #ccc;
+  font-size: 0.95rem;
+
+}
+
+/* Task text gets more space */
+.add-todo input[name="todo"] {
+  grid-column: 1 / 2;                    /* ⭐ Wider than other inputs */
+}
+
+/* Hours input stays small */
+.add-todo input[name="time"] {
+  grid-column: 2 / 3;
+  max-width: 60px;
+}
+
+/* Due date input stays medium */
+.add-todo input[name="dueDate"] {
+  grid-column: 2 / 3;
+}
+
+/* Add button */
+.add-todo button {
+  padding: 0.6rem 1rem;
+  background: #4a7c59;
+  color: white;
+  border: none;
+  border-radius: 0.5rem;
+  cursor: pointer;
+  white-space: nowrap;             /* Prevent wrapping */
+}
+
+.add-todo button:hover {
+  background: #3a6347;
+}
+
+/* -------------------------------------------------- */
+/* ALL TODOS CARD                                      */
+/* -------------------------------------------------- */
+.todo-card {
+  margin: 1rem 0;
+  width: 100%;
+  background-color: white;
+  border-radius: 0.75rem;
+  padding: 1rem;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+  box-sizing: border-box;
+  font-size: 0.9rem;
+  
+}
+
+.todo-card ol{
+  text-align: left;
+}
+
+
+/* -------------------------------------------------- */
+/* GRID FOR 4 QUADRANTS                                */
+/* -------------------------------------------------- */
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr)); /* ⭐ 2 flexible columns */
+  gap: 1.5rem;                                      /* ⭐ Visible spacing */
+  padding: 1rem 0;
+}
+
+/* Small screens: stack cards */
+@media (max-width: 600px) {
+  .card-grid {
+    grid-template-columns: 1fr;
+  }
+  .container {
+    width: 100%;
+  }
+}
+
+
+/* -------------------------------------------------- */
+/* BASE CARD STYLE FOR QUADRANTS                       */
+/* -------------------------------------------------- */
+.card-urgent,
+.card-schedule,
+.card-delegate,
+.card-delete {
+  width: 100%;                 /* ⭐ Let grid size the cards */
+  min-height: 16rem;
+  border-radius: 0.75rem;
+  padding: 1rem;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  margin: 0;                   /* ⭐ Prevent overlap */
+  box-sizing: border-box;
+  font-size: 0.9rem;
+}
+
+
+/* -------------------------------------------------- */
+/* LIGHTER COLOUR PALETTE                              */
+/* -------------------------------------------------- */
+.card-urgent {
+  background-color: #faf3c0;   /* light yellow */
+}
+
+.card-schedule {
+  background-color: #b9ffaf   /* light green */
+}
+
+.card-delegate {
+  background-color: #e6f3f7;   /* light blue */
+}
+
+.card-delete {
+  background-color: #f3dce3;   /* light pink */
+}
+
+
+/* -------------------------------------------------- */
+/* LIST STYLING INSIDE CARDS                           */
+/* -------------------------------------------------- */
+.card-urgent ol,
+.card-schedule ol,
+.card-delegate ol,
+.card-delete ol {
+  margin-top: 0.5rem;
+  padding-left: 1.2rem;
+  text-align: left;
+  
+}
+
+.card-urgent li,
+.card-schedule li,
+.card-delegate li,
+.card-delete li {
+  margin-bottom: 0.5rem;
+  text-align: left;
+}
+
+
+.info-toggle {
+  background: none;
+  border: none;
+  color: #4a7c59;
+  font-size: 0.9rem;
+  cursor: pointer;
+  text-decoration: underline;
+  margin-top: 0.5rem;
+}
+
+.info-toggle:hover {
+  color: #3a6347;
+}
+
+.eisenhower-info {
+  background: #ffffff;
+  padding: 1.5rem;
+  border-radius: 0.75rem;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+  margin: 1.5rem 0 2rem 0;
+  line-height: 1.6;
+  text-align: left;              /* ⭐ Force left alignment */
+  font-size: 0.9rem;
+}
+
+/* Headings inside the info box */
+.eisenhower-info h2,
+.eisenhower-info h3 {
+  margin-top: 0;
+  color: #3a6347;
+  text-align: left;              /* ⭐ Ensure headings stay left */
+}
+
+/* Paragraphs */
+.eisenhower-info p {
+  margin: 0.5rem 0 1rem 0;
+  text-align: left;              /* ⭐ Override inherited centering */
+}
+
+/* Lists */
+.eisenhower-info ul {
+  padding-left: 1.2rem;
+  margin-bottom: 1.5rem;
+  text-align: left;              /* ⭐ Keep bullets left */
+}
+
+.eisenhower-info li {
+  margin-bottom: 0.5rem;
+  text-align: left;              /* ⭐ Ensure list items stay left */
+}
+
